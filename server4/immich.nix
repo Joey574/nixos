@@ -7,12 +7,6 @@ in
 {
   networking.firewall.interfaces.${iface}.allowedTCPPorts = [ port ];
 
-  nixpkgs.config = {
-    permittedInsecurePackages = [
-      "immich-2.7.5"
-    ];
-  };
-
   users.users.immich.extraGroups = [
     "video"
     "render"

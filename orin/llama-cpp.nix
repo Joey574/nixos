@@ -22,49 +22,68 @@ in
 
   services.llama-cpp = {
     enable = true;
-    host = "0.0.0.0";
-    port = 8080;
     package = llama-cpp;
 
-    modelsDir = "/var/lib/llama-models";
 
-    extraFlags = [
-      "--flash-attn"
-      "on"
+    settings = {
+      host = "0.0.0.0";
+      port = 8080;
 
-      "--fit"
-      "on"
+      models-dir = "/var/lib/llama-models";
 
-      "--fit-target"
-      "12288"
+      fit = "on";
+      fit-target = 12288;
 
-      "--ctx-size"
-      "8192"
+      flash-attn = "on";
+      ctx-size = 8192;
+      batch-size = 512;
+      ubatch-size = 128;
+      cache-type-k = "q8_0";
+      cache-type-v = "q8_0";
+      models-max = 1;
+      cache-ram = 0;
+      parallel = 1;
+      jinja = true;
+      no-ui = true;
+    };
 
-      "--batch-size"
-      "512"
-
-      "--ubatch-size"
-      "128"
-
-      "--cache-type-k"
-      "q8_0"
-
-      "--cache-type-v"
-      "q8_0"
-
-      "--models-max"
-      "1"
-
-      "--cache-ram"
-      "0"
-
-      "-np"
-      "1"
-
-      "--jinja"
-      "--no-ui"
-    ];
+#     extraFlags = [
+#       "--flash-attn"
+#       "on"
+#
+#       "--fit"
+#       "on"
+#
+#       "--fit-target"
+#       "12288"
+#
+#       "--ctx-size"
+#       "8192"
+#
+#       "--batch-size"
+#       "512"
+#
+#       "--ubatch-size"
+#       "128"
+#
+#       "--cache-type-k"
+#       "q8_0"
+#
+#       "--cache-type-v"
+#       "q8_0"
+#
+#       "--models-max"
+#       "1"
+#
+#       "--cache-ram"
+#       "0"
+#
+#       "-np"
+#       "1"
+#
+#       "--jinja"
+#       "--no-ui"
+#     ];
   };
 
   systemd.services.llama-cpp.serviceConfig = {

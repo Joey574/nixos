@@ -22,7 +22,6 @@ in
     database.createLocally = true;
 
     config = {
-      adminpassFile = "/etc/secrets/nextcloud-admin-pass";
       dbtype = "pgsql";
     };
 

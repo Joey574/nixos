@@ -48,7 +48,7 @@
           seaborn
           plotly
           scikit-learn
-          tensorflow
+          #tensorflow # TODO : wait for google-pasta fix
           nltk
           spacy
           pandas

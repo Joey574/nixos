@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 let
-  jetpackSrc = builtins.fetchTarball "https://github.com/anduril/jetpack-nixos/archive/825dfea5e2def0681ae95d9af48cfc96473574db/master.tar.gz";
+  jetpackSrc = builtins.fetchTarball "https://github.com/anduril/jetpack-nixos/archive/61216b6fc78a0cbb0de2e45adb9c7131afe78d3c/master.tar.gz";
   jetpackOverlay = import "${jetpackSrc}/overlay.nix";
 in
 {
@@ -39,6 +39,7 @@ in
       "cuda_cccl"
       "cuda_cudart"
       "cuda_nvcc"
+      "cuda_nvrtc"
       "libcublas"
     ];
 

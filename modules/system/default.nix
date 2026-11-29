@@ -43,11 +43,9 @@ in
       memoryPercent = 50;
     };
 
-    services.journald = {
-      extraConfig = ''
-        SystemMaxUse=500M
-        Storage=persistent
-      '';
+    services.journald.settings.Journal = {
+      Storage = "persistent";
+      SystemMaxUse = "500M";
     };
   };
 }
