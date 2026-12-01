@@ -8,13 +8,10 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "Joey574";
       repo = "wgrot";
-      rev = "03d21af3c6f60b52a036144df431c133c4ee8ee0";
-
-      hash = "sha256-ryajlejP6r4nA5g+fS+tO7PccMFztN4nSQsTwok5eRs=";
-      #hash = pkgs.lib.fakeHash;
+      rev = "94ee498efe0f668b8fd4e063341b747b5c4694d8";
+      hash = "sha256-wHKv42i8GF2syV9uGIOk5OV9N41vbIZ9pUAC8IfeV9w=";
     };
 
-    #vendorHash = pkgs.lib.fakeHash;
     vendorHash = "sha256-F+z3KiMIz37YG0ZICqvJJESDdcAAF1cp8ximTGn6FEQ=";
   };
 in

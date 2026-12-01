@@ -11,6 +11,26 @@ let
   port = 8096;
 in
 {
+  # Plugins:
+  #   AniDB
+  #   Fanart
+  #   File Transformation
+  #   Home Screen Sections
+  #   JellyBridge
+  #   JellyFrame
+  #   Open Subtitles
+  #   TheTVDB
+  # Mods:
+  #   hover-details
+  #   jellyfin-episodes-ratings-grid
+  #   jellyfin-providers-horizontal-scroll
+  #   jellyfin-server-statistics-page
+  #   latency-icon
+  #   new-arrivals-badge
+  #   rating-badges
+  # Themes:
+  #   ElegantFin
+
   networking.firewall.allowedTCPPorts = [ port ];
 
   # Jellyfin user config

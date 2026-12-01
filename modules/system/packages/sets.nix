@@ -14,7 +14,7 @@
       element-desktop
       nextcloud-client
       nerd-fonts.fira-code
-      libreoffice-qt6-fresh
+      libreoffice-qt
     ];
 
   dev =
