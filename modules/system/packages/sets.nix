@@ -9,6 +9,7 @@
       discord
       spotify
       proton-vpn
+      imagemagick
       dbeaver-bin
       tor-browser
       element-desktop
