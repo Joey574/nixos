@@ -8,6 +8,7 @@
 let
   cfg = config.my.system;
 
+  # https://github.com/CaptSilver/wallpaper-engine-kde-plugin
   wallpaperEngine = pkgs.kdePackages.wallpaper-engine-plugin.overrideAttrs(old: {
     pname = "wallpaper-engine-kde-plugin-captsilver";
     version = "1.5-unstable-11-08-2026";

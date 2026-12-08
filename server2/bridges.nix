@@ -29,7 +29,7 @@ let
           description = "expose ${name} (${upstream}) as a unix socket";
           after = [ upstream ] ++ netnsDeps sourceNamespace;
           bindsTo = [ upstream ];
-          wantedBy = [ "multi-user.target" ];
+          wantedBy = [ "multi-user.target" upstream ];
 
           serviceConfig = {
             DynamicUser = true;
@@ -58,7 +58,7 @@ let
               + lib.optionalString (namespace != null) " in ${namespace}";
             after = [ "${pushUnit}.service" ] ++ netnsDeps namespace;
             bindsTo = [ "${pushUnit}.service" ];
-            wantedBy = [ "multi-user.target" ];
+            wantedBy = [ "multi-user.target" "${pushUnit}.service" ];
 
             serviceConfig = {
               DynamicUser = true;
