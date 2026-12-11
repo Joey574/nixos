@@ -7,9 +7,10 @@ let
   secret = name: "${secretsDir}/${name}";
 
   iface = config.my.system.network.privateInterface;
+  port = 80;
 in
 {
-  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ 80 ];
+  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ port ];
 
   services.openssh.settings.AllowUsers = [
     "gitlab@192.168.0.0/16"
@@ -21,7 +22,7 @@ in
     enable = true;
     host = domain;
     https = false;
-    port = 80;
+    port = port;
 
     initialRootEmail = "joeysoroka@outlook.com";
     initialRootPasswordFile = secret "root-password";

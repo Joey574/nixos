@@ -8,7 +8,6 @@
     ./graphics.nix
     ./mounts.nix
     ./system.nix
-    ./upgrade.nix
   ];
 
   my.system = {

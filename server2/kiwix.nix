@@ -1,10 +1,11 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   iface = config.my.system.network.privateInterface;
+  port = 27458;
 in
 {
-  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ 27458 ];
+  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ port ];
 
   # dedicated kiwix user and group
   users.users.kiwix = {
@@ -22,7 +23,7 @@ in
     wantedBy = [ "multi-user.target" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.kiwix-tools}/bin/kiwix-serve --skipInvalid --monitorLibrary -p 27458 --library /var/lib/kiwix/library.xml";
+      ExecStart = "${pkgs.kiwix-tools}/bin/kiwix-serve --skipInvalid --monitorLibrary -p ${lib.toString port} --library /var/lib/kiwix/library.xml";
       Restart = "always";
       User = "kiwix";
       Group = "kiwix";

@@ -12,6 +12,20 @@ in
     "render"
   ];
 
+  # This is temporary until https://github.com/NixOS/nixpkgs/issues/599382 is resolved
+  nixpkgs.overlays = [
+    (final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (finalPython: prevPython: {
+          pillow-jxl-plugin = prevPython.pillow-jxl-plugin.overridePythonAttrs {
+            doCheck = false;
+          };
+        })
+      ];
+    })
+  ];
+
+
   services.immich = {
     enable = true;
     host = "0.0.0.0";

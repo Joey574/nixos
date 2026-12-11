@@ -33,11 +33,11 @@ in
       ${pkgs.acl}/bin/setfacl -m u:qbittorrent:x /home/jellyfin
       ${pkgs.acl}/bin/setfacl -m u:qbittorrent:x /home/jellyfin/media
 
-      ${pkgs.acl}/bin/setfacl -m u:qbittorrent:rx /home/jellyfin/media/movies
-      ${pkgs.acl}/bin/setfacl -m u:qbittorrent:rx /home/jellyfin/media/shows
+      ${pkgs.acl}/bin/setfacl -m u:qbittorrent:rwx /home/jellyfin/media/movies
+      ${pkgs.acl}/bin/setfacl -m u:qbittorrent:rwx /home/jellyfin/media/shows
 
-      ${pkgs.acl}/bin/setfacl -d -m u:qbittorrent:rx /home/jellyfin/media/movies
-      ${pkgs.acl}/bin/setfacl -d -m u:qbittorrent:rx /home/jellyfin/media/shows
+      ${pkgs.acl}/bin/setfacl -d -m u:qbittorrent:rwx /home/jellyfin/media/movies
+      ${pkgs.acl}/bin/setfacl -d -m u:qbittorrent:rwx /home/jellyfin/media/shows
     '';
     deps = [ ];
   };

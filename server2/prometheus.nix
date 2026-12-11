@@ -2,9 +2,10 @@
 
 let
   iface = config.my.system.network.privateInterface;
+  port = 9090;
 in
 {
-  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ 9090 ];
+  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ port ];
 
   # prometheus collector for qbittorrent
   systemd.services.prometheus-qbittorrent-exporter = {
@@ -23,7 +24,7 @@ in
   # Prometheus daemon
   services.prometheus = {
     enable = true;
-    port = 9090;
+    port = port;
     retentionTime = "60d";
     listenAddress = "0.0.0.0";
     globalConfig.scrape_interval = "30s";

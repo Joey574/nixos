@@ -2,13 +2,14 @@
 
 let
   iface = config.my.system.network.privateInterface;
+  port = 9090;
 in
 {
-  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ 9090 ];
+  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ port ];
   services.nginx.virtualHosts."server4.netbird.cloud".listen = [
     {
       addr = "0.0.0.0";
-      port = 9090;
+      port = port;
     }
   ];
 

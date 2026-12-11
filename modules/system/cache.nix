@@ -10,6 +10,19 @@ in
     (lib.mkIf cache.serve {
       networking.firewall.interfaces.${net.privateInterface}.allowedTCPPorts = [ 5000 ];
 
+      systemd.services.channel-update = {
+        serviceConfig.Type = "oneshot";
+        script = ''nix-channel --update'';
+      };
+
+      systemd.timers.channel-update = {
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnCalendar = "04:00";
+          Persistent = true;
+        };
+      };
+
       services.harmonia.cache = {
         enable = true;
         signKeyPaths = [ "/var/lib/harmonia/key" ];

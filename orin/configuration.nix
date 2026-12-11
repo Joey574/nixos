@@ -1,9 +1,9 @@
 { lib, pkgs, ... }:
 
 let
+  # 12/09/26
   # https://github.com/anduril/jetpack-nixos
-  # 12/04/26
-  jetpackSrc = builtins.fetchTarball "https://github.com/anduril/jetpack-nixos/archive/a39eb66264416096e3c31181210c9c6466a74768/master.tar.gz";
+  jetpackSrc = builtins.fetchTarball "https://github.com/anduril/jetpack-nixos/archive/3011dff72e1249698a2d76259daf065bcf5fd5b7/master.tar.gz";
   jetpackOverlay = import "${jetpackSrc}/overlay.nix";
 in
 {

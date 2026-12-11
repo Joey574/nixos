@@ -2,9 +2,10 @@
 
 let
   iface = config.my.system.network.privateInterface;
+  port = 4533;
 in
 {
-  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ 4533 ];
+  networking.firewall.interfaces.${iface}.allowedTCPPorts = [ port ];
 
   services.navidrome = {
     enable = true;
@@ -12,7 +13,7 @@ in
 
     settings = {
       Address = "0.0.0.0";
-      Port = 4533;
+      Port = port;
       MusicFolder = "/mnt/storage/navidrome-data";
     };
   };
