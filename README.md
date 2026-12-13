@@ -8,5 +8,5 @@ Check below links for updates
 * https://github.com/anduril/jetpack-nixos orin/configuration.nix
 
 ### TODO
-Issues related to bad nixpkgs
+Issues to watch
 * Watch https://github.com/NixOS/nixpkgs/issues/599382 and remove overlay in server4/immich.nix once resolved

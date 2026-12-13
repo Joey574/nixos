@@ -11,13 +11,13 @@ let
   # https://github.com/CaptSilver/wallpaper-engine-kde-plugin
   wallpaperEngine = pkgs.kdePackages.wallpaper-engine-plugin.overrideAttrs(old: {
     pname = "wallpaper-engine-kde-plugin-captsilver";
-    version = "1.5-unstable-11-08-2026";
+    version = "1.5.1-unstable-12-10-2026";
 
     src = pkgs.fetchFromGitHub {
       owner = "CaptSilver";
       repo = "wallpaper-engine-kde-plugin";
-      rev = "8173e09c0175894c0ad655cca022095d7bcd03dc";
-      hash = "sha256-Mkc27jKQw5gNWF9+Ho0A9xSTdxsea8blbM3b0WHn8xA=";
+      rev = "b3c0a8a1a2d76f2b0d4edbd6221128e74a519ca5";
+      hash = "sha256-+3U8iCA0kbIzLY39uvp68x5CtPKT7Y15TQRgJEooEpA=";
       fetchSubmodules = true;
     };
 
