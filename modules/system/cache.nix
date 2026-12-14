@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.my.system;
@@ -11,6 +11,7 @@ in
       networking.firewall.interfaces.${net.privateInterface}.allowedTCPPorts = [ 5000 ];
 
       systemd.services.channel-update = {
+        path = with pkgs; [ nix ];
         serviceConfig.Type = "oneshot";
         script = ''nix-channel --update'';
       };

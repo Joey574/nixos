@@ -10,3 +10,4 @@ Check below links for updates
 ### TODO
 Issues to watch
 * Watch https://github.com/NixOS/nixpkgs/issues/599382 and remove overlay in server4/immich.nix once resolved
+* Orin fails to deploy, llama.cpp build issue
