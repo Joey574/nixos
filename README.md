@@ -8,6 +8,8 @@ Check below links for updates
 * https://github.com/anduril/jetpack-nixos orin/configuration.nix
 
 ### TODO
-Issues to watch
+#### Issues
 * Watch https://github.com/NixOS/nixpkgs/issues/599382 and remove overlay in server4/immich.nix once resolved
-* Orin fails to deploy, llama.cpp build issue
+
+#### Features
+* Detect changes in build overnight with dry-build, use that as a gate for automatic overnight deployments, large builds should log as such and wait for manual deployment
