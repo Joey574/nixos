@@ -3,7 +3,7 @@
 let
   # 12/15/26
   # https://github.com/anduril/jetpack-nixos
-  jetpackSrc = builtins.fetchTarball "https://github.com/anduril/jetpack-nixos/archive/7b73d5fa3bc27d9de571a16404c6b1f4ea09cf1d/master.tar.gz";
+  jetpackSrc = builtins.fetchTarball "https://github.com/anduril/jetpack-nixos/archive/fec98cdf40935d252700e105b43b5d2514ccb0e0/master.tar.gz";
   jetpackOverlay = import "${jetpackSrc}/overlay.nix";
 in
 {
