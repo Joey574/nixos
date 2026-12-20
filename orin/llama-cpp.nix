@@ -14,6 +14,9 @@ let
     }).overrideAttrs (old: {
       cmakeFlags = (old.cmakeFlags or [ ]) ++ [
         "-DGGML_CUDA_NO_VMM=ON"
+        "-DCMAKE_CUDA_ARCHITECTURES=87"
+        "-DCMAKE_C_FLAGS=-mtune=cortex-a78ae"
+        "-DCMAKE_CXX_FLAGS=-mtune=cortex-a78ae"
       ];
   });
 in
@@ -46,44 +49,6 @@ in
       jinja = true;
       no-ui = true;
     };
-
-#     extraFlags = [
-#       "--flash-attn"
-#       "on"
-#
-#       "--fit"
-#       "on"
-#
-#       "--fit-target"
-#       "12288"
-#
-#       "--ctx-size"
-#       "8192"
-#
-#       "--batch-size"
-#       "512"
-#
-#       "--ubatch-size"
-#       "128"
-#
-#       "--cache-type-k"
-#       "q8_0"
-#
-#       "--cache-type-v"
-#       "q8_0"
-#
-#       "--models-max"
-#       "1"
-#
-#       "--cache-ram"
-#       "0"
-#
-#       "-np"
-#       "1"
-#
-#       "--jinja"
-#       "--no-ui"
-#     ];
   };
 
   systemd.services.llama-cpp.serviceConfig = {
@@ -97,6 +62,6 @@ in
     OOMPolicy = "kill";
 
     Restart = "on-failure";
-    RestartSec = lib.mkForce "30s"; # why the hell do i need to add mkforce here?
+    RestartSec = lib.mkForce "30s";
   };
 }

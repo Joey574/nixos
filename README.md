@@ -9,7 +9,6 @@ Check below links for updates
 
 ### TODO
 #### Issues
-* Watch https://github.com/NixOS/nixpkgs/issues/599382 and remove overlay in server4/immich.nix once resolved
 
 #### Features
 * Detect changes in build overnight with dry-build, use that as a gate for automatic overnight deployments, large builds should log as such and wait for manual deployment
