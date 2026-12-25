@@ -39,8 +39,6 @@
       docker-slim
       apacheHttpd
       pkg-config
-      yaml-cpp
-      openblas
       systemd
       (python3.withPackages (
         ps: with ps; [

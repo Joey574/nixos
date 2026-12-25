@@ -56,7 +56,7 @@ if [ -z "$host" ]; then
   exit 1
 fi
 
-if [ "$host" == "desktop" ] || [ "$host" == "laptop" ]; then
+if [ "$host" == "desktop" ] || [ "$host" == "laptop" ] || [ "$host" == "framework" ]; then
   user="joey"
 fi
 
