@@ -66,6 +66,12 @@ in
           User joey
           IdentityFile ~/.ssh/id_ed25519_personal
           IdentitiesOnly yes
+
+        Host f
+          Hostname framework
+          User joey
+          IdentityFile ~/.ssh/id_ed25519_personal
+          IdentitiesOnly yes
     '';
   };
 }
