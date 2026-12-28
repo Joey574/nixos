@@ -4,7 +4,6 @@ pushd /home/joey/repos/nixos/ > /dev/null
 
 user="admin"
 host=""
-target=""
 local_build=0
 use_log=0
 json=0
@@ -24,10 +23,6 @@ while [ $# -gt 0 ]; do
         --boot) boot=1 ;;
         --dry) dry=1 ;;
         --json) json=1 ;;
-        --target)
-            target="$2"
-            shift
-            ;;
         --upgrade) upgrade=1 ;;
         -*)
             echo "Unknown option: $1"
@@ -68,16 +63,14 @@ build_type="switch"
 [ "$boot" -eq 1 ] && build_type="boot"
 [ "$dry" -eq 1 ] && build_type="dry-build"
 
-[ "$target" == "" ] && target=$host
-
 rebuild_args=(
-    --target-host "$user@$target"
+    --target-host "$user@$host"
     --sudo --ask-sudo-password
     --log-format "$log_format"
     -I "nixos-config=./${host}/configuration.nix"
 )
 
-[ "$local_build" -eq 1 ] && rebuild_args+=(--option builders '')
+[ "$local_build" -eq 1 ] && rebuild_args+=(--option builders '' --option substituters '')
 [ "$upgrade" -eq 1 ] && rebuild_args+=(--upgrade)
 
 [ $(hostname) != "desktop" ] && [ "$local_build" -ne 1 ] && rebuild_args+=(--build-host joey@desktop)
@@ -93,7 +86,7 @@ fi
 # creates a local root node to avoid gc, only if this is desktop & not local
 if [ "$dry" -eq 0 ] && [ "$host" != "desktop" ] && [ $(hostname) == "desktop" ] ; then
     echo "creating local gc root..."
-    path=$(sudo -u "joey" ssh "$user@$target" "readlink -f /run/current-system")
+    path=$(sudo -u "joey" ssh "$user@$host" "readlink -f /run/current-system")
     ln -sfn "$path" "/nix/var/nix/gcroots/per-host/${host}"
 fi
 

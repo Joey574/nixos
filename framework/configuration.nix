@@ -19,7 +19,7 @@
 
     cache = {
       enable = true;
-      serve = true;
+      serve = false;
     };
 
     kernel = "linux_zen";
