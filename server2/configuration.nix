@@ -43,7 +43,6 @@
 
   # mmmm groups
   users.users.admin.extraGroups = [
-    "wheel"
     "jellyfin"
     "kiwix"
     "radarr"

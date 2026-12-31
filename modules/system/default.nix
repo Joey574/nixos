@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -46,6 +47,20 @@ in
     services.journald.settings.Journal = {
       Storage = "persistent";
       SystemMaxUse = "500M";
+    };
+
+    systemd.services.channel-update = {
+      path = with pkgs; [ nix ];
+      serviceConfig.Type = "oneshot";
+      script = ''nix-channel --update'';
+    };
+
+    systemd.timers.channel-update = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "04:00";
+        Persistent = true;
+      };
     };
   };
 }

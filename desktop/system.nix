@@ -63,54 +63,12 @@ in
         ++ archFeatures "znver3";
       }
       {
-        hostName = "orin";
-        protocol = "ssh-ng";
-        sshUser = "nixbuild";
-        sshKey = "/root/.ssh/nixbuild";
-        systems = [ "aarch64-linux" ];
-        maxJobs = 1;
-        speedFactor = 1;
-        supportedFeatures = [
-          "nixos-test"
-          "kvm"
-        ]
-        ++ orinFeatures;
-      }
-      {
-        hostName = "server2";
-        protocol = "ssh-ng";
-        sshUser = "nixbuild";
-        sshKey = "/root/.ssh/nixbuild";
-        systems = [ "x86_64-linux" ];
-        maxJobs = 2;
-        speedFactor = 2;
-        supportedFeatures = [
-          "nixos-test"
-          "kvm"
-        ]
-        ++ archFeatures "skylake";
-      }
-      {
-        hostName = "server3";
-        protocol = "ssh-ng";
-        sshUser = "nixbuild";
-        sshKey = "/root/.ssh/nixbuild";
-        systems = [ "x86_64-linux" ];
-        maxJobs = 1;
-        speedFactor = 1;
-        supportedFeatures = [
-          "nixos-test"
-          "kvm"
-        ]
-        ++ archFeatures "haswell";
-      }
-      {
         hostName = "server4";
         protocol = "ssh-ng";
         sshUser = "nixbuild";
         sshKey = "/root/.ssh/nixbuild";
         systems = [ "x86_64-linux" ];
-        maxJobs = 2;
+        maxJobs = 1;
         speedFactor = 2;
         supportedFeatures = [
           "nixos-test"

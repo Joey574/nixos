@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 
 let
   cfg = config.my.system;
@@ -9,20 +9,6 @@ in
   config = lib.mkMerge [
     (lib.mkIf cache.serve {
       networking.firewall.interfaces.${net.privateInterface}.allowedTCPPorts = [ 5000 ];
-
-      systemd.services.channel-update = {
-        path = with pkgs; [ nix ];
-        serviceConfig.Type = "oneshot";
-        script = ''nix-channel --update'';
-      };
-
-      systemd.timers.channel-update = {
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "04:00";
-          Persistent = true;
-        };
-      };
 
       services.harmonia.cache = {
         enable = true;

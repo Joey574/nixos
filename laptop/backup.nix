@@ -15,7 +15,6 @@
       "/etc/ssh"
       "/etc/secrets"
       "/var/lib/harmonia"
-      "/home/joey"
     ];
 
     preScript = "systemctl stop harmonia.service";

@@ -65,11 +65,11 @@ build_type="switch"
 
 rebuild_args=(
     --target-host "$user@$host"
-    --sudo --ask-sudo-password
     --log-format "$log_format"
     -I "nixos-config=./${host}/configuration.nix"
 )
 
+[ "$build_type" != "dry-build" ] && rebuild_args+=(--sudo --ask-sudo-password)
 [ "$local_build" -eq 1 ] && rebuild_args+=(--option builders '' --option substituters '')
 [ "$upgrade" -eq 1 ] && rebuild_args+=(--upgrade)
 
